@@ -2,9 +2,10 @@ import org.typelevel.scalacoptions.ScalacOptions
 
 // Project Information
 
-val scala3Version     = "3.7.4"
-val catsEffectVersion = "3.5.4"
-val declineVersion    = "2.4.1"
+val scala3Version     = "3.3.7"
+val catsEffectVersion = "3.7.0"
+val catsCoreVersion   = "2.13.0"
+val declineVersion    = "2.5.0"
 
 // Global Settings
 
@@ -12,6 +13,15 @@ Global / run / fork              := true
 Global / onChangedBuildSource    := ReloadOnSourceChanges
 Global / tpolecatExcludeOptions ++= Set(ScalacOptions.warnUnusedLocals)
 Test / tpolecatScalacOptions     := Set.empty
+
+addCommandAlias(
+  "styleApply",
+  "; set ThisBuild / scalacOptions += \"-Wunused:all\"; scalafixEnable; scalafixAll; session clear; scalafmtAll",
+)
+addCommandAlias(
+  "styleCheck",
+  "; set ThisBuild / scalacOptions += \"-Wunused:all\"; scalafixEnable; scalafixAll --check; session clear; scalafmtCheckAll",
+)
 
 ThisBuild / publishTo := {
   val centralSnapshots = "https://central.sonatype.com/repository/maven-snapshots/"
@@ -23,16 +33,16 @@ lazy val root =
   project
     .in(file("."))
     .settings(
-      name         := "declinio",
-      version      := "1.0.0",
-      description  := "A Cats Effect integration for Decline command-line parser",
-      organization := "com.colofabrix.scala",
-      scalaVersion := scala3Version,
+      name                 := "declinio",
+      version              := "2.0.0",
+      description          := "A Cats Effect integration for Decline command-line parser",
+      organization         := "com.colofabrix.scala",
+      scalaVersion         := scala3Version,
       libraryDependencies ++= Seq(
-        "com.monovore"  %% "decline"            % declineVersion    % Provided,
-        "org.typelevel" %% "cats-effect"        % catsEffectVersion % Provided,
-        "org.typelevel" %% "cats-effect-std"    % catsEffectVersion % Provided,
-        "org.typelevel" %% "cats-effect-kernel" % catsEffectVersion % Provided,
+        "com.monovore"  %% "decline"         % declineVersion    % Provided,
+        "org.typelevel" %% "cats-core"       % catsCoreVersion   % Provided,
+        "org.typelevel" %% "cats-effect"     % catsEffectVersion % Provided,
+        "org.typelevel" %% "cats-effect-std" % catsEffectVersion % Provided,
       ),
       semanticdbEnabled := true,
       semanticdbVersion := scalafixSemanticdb.revision,
@@ -48,7 +58,7 @@ lazy val publishSettings =
     organizationName     := "ColOfAbRiX",
     organizationHomepage := Some(url("https://github.com/ColOfAbRiX")),
     licenses             := Seq("MIT" -> url("https://opensource.org/licenses/MIT")),
-    scmInfo := Some(
+    scmInfo              := Some(
       ScmInfo(
         url("https://github.com/ColOfAbRiX/declinio"),
         "scm:git@github.com:ColOfAbRiX/declinio.git",

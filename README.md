@@ -1,5 +1,7 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Build](https://github.com/ColOfAbRiX/declinio/actions/workflows/tests.yml/badge.svg)](https://github.com/ColOfAbRiX/declinio/actions/workflows/tests.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.colofabrix.scala/declinio_3.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.colofabrix.scala%22%20AND%20a:%22declinio_3%22)
+[![Scala 3.3](https://img.shields.io/badge/Scala-3.3-blue.svg)](https://www.scala-lang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 # Declinio
 
@@ -36,6 +38,8 @@ object SampleApp extends CommandApp(
 )
 ```
 
+So I decided to create a library that provides a more standard way of interacting with Decline.
+
 ## Installation
 
 Add the following dependencies to your `build.sbt`:
@@ -44,12 +48,13 @@ Add the following dependencies to your `build.sbt`:
 libraryDependencies ++= Seq(
   "com.colofabrix.scala" %% "declinio"    % "1.0.0",
   "com.monovore"         %% "decline"     % <version>,  // Required dependency
+  "org.typelevel"        %% "cats-core"   % <version>,  // Required dependency
   "org.typelevel"        %% "cats-effect" % <version>,  // Required dependency
 )
 ```
 
 > **Note:** Declinio uses `Provided` scope for its dependencies, giving you full control over
-> the versions of Decline and Cats Effect in your project.
+> the versions of Decline, Cats, and Cats Effect in your project.
 
 ## Quick Start
 
@@ -278,6 +283,17 @@ A convenience trait for applications that don't need command-line arguments. Ext
 | Member        | Type           | Description                        |
 |---------------|----------------|------------------------------------|
 | `runNoConfig` | `IO[ExitCode]` | Main application logic (required)  |
+
+## Error Handling
+
+Declinio handles command-line parsing errors automatically:
+
+- **Invalid arguments** — Errors are printed to stderr and the application exits with `ExitCode.Error`
+- **Help flag** (`--help`) — The help message is printed to stderr and the application exits with `ExitCode.Success`
+- **Version flag** (`--version`) — The version string is printed to stderr and the application exits with `ExitCode.Success`
+
+Application-level errors should be handled within your `runWithConfig` or `runWithReader` method
+using standard Cats Effect error handling (`IO.handleError`, `IO.attempt`, etc.).
 
 ## Contributing
 

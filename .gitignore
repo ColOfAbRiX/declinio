@@ -4,9 +4,11 @@
 .history
 .idea
 .metals
+.roo
 .scala-build
 .vscode
 out
+plans
 target
 
 # Files
