@@ -5,14 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres
 to [Semantic Versioning](https://semver.org/).
 
-## [2.0.0]
+## [2.0.0] - 20/06/2026
 
 ### Changed
 
-- **BREAKING:** Compile with Scala 3.3.7 LTS (previously 3.7.4) — improves compatibility with all Scala 3.3.x+ consumers
-- `cats-effect` dependency updated to 3.7.0 (previously 3.5.4)
+- **BREAKING:** Scala version changed to 3.3.7 LTS for broader binary compatibility
+- Updated dependency versions:
+  - cats-effect: 3.7.0
+  - decline: 2.5.0
 - `cats-core` dependency now explicitly declared (previously undeclared transitive dependency)
-- `decline` dependency updated to 2.5.0 (previously 2.4.1)
 
 ### Removed
 
@@ -32,5 +33,5 @@ to [Semantic Versioning](https://semver.org/).
 - Custom effect type support via natural transformation (`F ~> IO`)
 - All dependencies declared with `Provided` scope for consumer version control
 
-[2.0.0]: https://github.com/ColOfAbRiX/declinio/compare/2.0.0
+[2.0.0]: https://github.com/ColOfAbRiX/declinio/releases/tag/2.0.0
 [1.0.0]: https://github.com/ColOfAbRiX/declinio/releases/tag/1.0.0

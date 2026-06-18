@@ -46,7 +46,7 @@ Add the following dependencies to your `build.sbt`:
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.colofabrix.scala" %% "declinio"    % "1.0.0",
+  "com.colofabrix.scala" %% "declinio"    % "<see Maven Central badge",
   "com.monovore"         %% "decline"     % <version>,  // Required dependency
   "org.typelevel"        %% "cats-core"   % <version>,  // Required dependency
   "org.typelevel"        %% "cats-effect" % <version>,  // Required dependency
