@@ -1,4 +1,3 @@
-[![Build](https://github.com/ColOfAbRiX/declinio/actions/workflows/tests.yml/badge.svg)](https://github.com/ColOfAbRiX/declinio/actions/workflows/tests.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.colofabrix.scala/declinio_3.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.colofabrix.scala%22%20AND%20a:%22declinio_3%22)
 [![Scala 3.3](https://img.shields.io/badge/Scala-3.3-blue.svg)](https://www.scala-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
