@@ -255,6 +255,8 @@ the parsed configuration to the application.
 | `helpFlag`       | `Boolean`                     | Display help on wrong arguments (default: true)      |
 | `runWithReader`  | `ReaderT[F, A, ExitCode]`     | Main application logic using ReaderT (required)      |
 | `runEffectToIO`  | `F ~> IO`                     | Natural transformation from F to IO (required)       |
+| `helpExitCode`   | `Help => ExitCode`            | Exit code when help is printed (default: `Error` on parse errors, `Success` on `--help`) |
+| `versionExitCode`| `ExitCode`                    | Exit code when the version is printed (default: `Success`) |
 
 ### DeclineApp[F, A]
 
@@ -287,9 +289,11 @@ A convenience trait for applications that don't need command-line arguments. Ext
 
 Declinio handles command-line parsing errors automatically:
 
-- **Invalid arguments** — Errors are printed to stderr and the application exits with `ExitCode.Error`
-- **Help flag** (`--help`) — The help message is printed to stderr and the application exits with `ExitCode.Success`
-- **Version flag** (`--version`) — The version string is printed to stderr and the application exits with `ExitCode.Success`
+- **Invalid arguments** — Errors are printed to stderr and the application exits with `helpExitCode(help)`
+- **Help flag** (`--help`) — The help message is printed to stderr and the application exits with `helpExitCode(help)`
+- **Version flag** (`--version`) — The version string is printed to stdout and the application exits with `versionExitCode`
+
+Both exit codes can be overridden to customize the CLI's behaviour
 
 Application-level errors should be handled within your `runWithConfig` or `runWithReader` method
 using standard Cats Effect error handling (`IO.handleError`, `IO.attempt`, etc.).

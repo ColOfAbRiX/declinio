@@ -9,10 +9,10 @@ val declineVersion    = "2.6.2"
 
 // Global Settings
 
-Global / run / fork           := true
-Global / onChangedBuildSource := ReloadOnSourceChanges
+Global / run / fork             := true
+Global / onChangedBuildSource   := ReloadOnSourceChanges
 Global / tpolecatExcludeOptions ++= Set(ScalacOptions.warnUnusedLocals)
-Test / tpolecatScalacOptions  := Set.empty
+Test / tpolecatScalacOptions    := Set.empty
 
 addCommandAlias(
   "styleApply",
@@ -25,19 +25,21 @@ addCommandAlias(
 
 ThisBuild / publishTo := {
   val centralSnapshots = "https://central.sonatype.com/repository/maven-snapshots/"
-  if (isSnapshot.value) Some("central-snapshots" at centralSnapshots)
-  else localStaging.value
+  if isSnapshot.value then 
+    Some("central-snapshots" at centralSnapshots)
+  else 
+    localStaging.value
 }
 
 lazy val root =
   project
     .in(file("."))
     .settings(
-      name                 := "declinio",
-      version              := "2.0.0",
-      description          := "A Cats Effect integration for Decline command-line parser",
-      organization         := "com.colofabrix.scala",
-      scalaVersion         := scala3Version,
+      name         := "declinio",
+      version      := "2.0.0",
+      description  := "A Cats Effect integration for Decline command-line parser",
+      organization := "com.colofabrix.scala",
+      scalaVersion := scala3Version,
       libraryDependencies ++= Seq(
         "com.monovore"  %% "decline"         % declineVersion    % Provided,
         "org.typelevel" %% "cats-core"       % catsCoreVersion   % Provided,
@@ -74,7 +76,6 @@ lazy val publishSettings =
     ),
     pomIncludeRepository := { _ => false },
     publishMavenStyle    := true,
-
     // Scaladoc settings
     Compile / doc / scalacOptions ++= Seq(
       "-doc-title",
@@ -84,24 +85,28 @@ lazy val publishSettings =
       "-encoding",
       "UTF-8",
     ),
-
     // External API mappings for Scaladoc links (required because we use Provided)
     apiMappings ++= {
       val converter = fileConverter.value
-      val cp = (Compile / fullClasspath).value.map(attributed =>
-        attributed.data -> converter.toPath(attributed.data).toFile,
-      )
+      val cp =
+        (Compile / fullClasspath)
+          .value
+          .map(
+            attributed =>
+              attributed.data -> converter.toPath(attributed.data).toFile,
+          )
 
       def findJar(nameContains: String) =
         cp.collectFirst { case (ref, file) if file.getName.contains(nameContains) => ref }
 
-      val mappings = Map(
-        findJar("cats-effect_3")        -> uri("https://typelevel.org/cats-effect/api/3.x/"),
-        findJar("cats-effect-kernel_3") -> uri("https://typelevel.org/cats-effect/api/3.x/"),
-        findJar("cats-effect-std_3")    -> uri("https://typelevel.org/cats-effect/api/3.x/"),
-        findJar("decline_3")            -> uri("https://ben.kirw.in/decline/"),
-        findJar("cats-core_3")          -> uri("https://typelevel.org/cats/api/"),
-      )
+      val mappings =
+        Map(
+          findJar("cats-effect_3")        -> uri("https://typelevel.org/cats-effect/api/3.x/"),
+          findJar("cats-effect-kernel_3") -> uri("https://typelevel.org/cats-effect/api/3.x/"),
+          findJar("cats-effect-std_3")    -> uri("https://typelevel.org/cats-effect/api/3.x/"),
+          findJar("decline_3")            -> uri("https://ben.kirw.in/decline/"),
+          findJar("cats-core_3")          -> uri("https://typelevel.org/cats/api/"),
+        )
 
       mappings.collect { case (Some(jar), docUrl) => jar -> docUrl }
     },
