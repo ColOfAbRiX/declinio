@@ -36,7 +36,7 @@ lazy val root =
     .in(file("."))
     .settings(
       name         := "declinio",
-      version      := "2.0.0",
+      version      := "2.1.0",
       description  := "A Cats Effect integration for Decline command-line parser",
       organization := "com.colofabrix.scala",
       scalaVersion := scala3Version,
