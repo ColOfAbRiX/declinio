@@ -1,4 +1,4 @@
-name: Build and test the library
+name: Build and test declinio
 
 on:
   workflow_dispatch:
@@ -12,24 +12,31 @@ on:
       - main
     paths-ignore:
       - '.github/**'
-      - 'project/**'
 
 jobs:
-  test_library:
+  test_declinio:
     runs-on: ubuntu-24.04
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
           cache: 'sbt'
 
       - name: Set up sbt
         uses: sbt/setup-sbt@v1
 
-      - name: Run tests on all versions
-        run: sbt test
+      # `--server` runs sbt in the foreground: a cold runner that has to download sbt cannot outlast a thin-client
+      # timeout, and the client would fail the step before any test ran.
+      - name: Run tests
+        run: sbt --server --batch "test"
+
+      - name: Check the formatting with dixtra
+        run: sbt --server --batch "dixtraCheckAll"
+
+      - name: Test the API documentation
+        run: sbt --server --batch "doc"
