@@ -16,6 +16,23 @@ class DeclineReaderAppSpec extends CatsEffectSuite {
   private def exitCodeOf(app: IOApp, args: String*): IO[Int] =
     app.run(args.toList).map(_.code)
 
+  private def capture(app: IOApp, args: String*): IO[(String, String)] =
+    IO.blocking {
+      val out         = new java.io.ByteArrayOutputStream()
+      val err         = new java.io.ByteArrayOutputStream()
+      val originalOut = System.out
+      val originalErr = System.err
+      try {
+        System.setOut(new java.io.PrintStream(out, true, "UTF-8"))
+        System.setErr(new java.io.PrintStream(err, true, "UTF-8"))
+        app.run(args.toList).unsafeRunSync()
+        (out.toString("UTF-8"), err.toString("UTF-8"))
+      } finally {
+        System.setOut(originalOut)
+        System.setErr(originalErr)
+      }
+    }
+
   test("returns Error on parse errors by default") {
     val app = new TestApp {}
 
@@ -35,6 +52,21 @@ class DeclineReaderAppSpec extends CatsEffectSuite {
       }
 
     exitCodeOf(app).map(code => assertEquals(code, 7))
+  }
+
+  test("prints help to stdout and errors to stderr") {
+    val app = new TestApp {}
+
+    for
+      help  <- capture(app, "--help")
+      error <- capture(app, "--unknown")
+    yield
+      val (helpOut, helpErr)   = help
+      val (errorOut, errorErr) = error
+      assert(helpOut.contains("Options and flags:"), s"help output: $helpOut")
+      assert(!helpErr.contains("Options and flags:"), s"help error output: $helpErr")
+      assert(errorErr.contains("Unexpected option: --unknown"), s"error output: $errorErr")
+      assert(!errorOut.contains("Unexpected option"), s"error stdout: $errorOut")
   }
 
   test("treats --help as a parse error when helpFlag is false") {

@@ -78,9 +78,13 @@ transparent trait DeclineReaderApp[F[_], A] extends IOApp {
     runDeclineApp(args)
 
   private def printHelp(help: Help): IO[ExitCode] =
-    Console[IO]
-      .errorln(help)
-      .as(helpExitCode(help))
+    val print =
+      if help.errors.isEmpty then
+        Console[IO].println(help)
+      else
+        Console[IO].errorln(help)
+
+    print.as(helpExitCode(help))
 
   private def addVersionFlag(opts: Opts[IO[ExitCode]]): Opts[IO[ExitCode]] =
     Option(version)

@@ -292,8 +292,8 @@ A convenience trait for applications that don't need command-line arguments. Ext
 
 Declinio handles command-line parsing errors automatically:
 
-- **Invalid arguments** — Errors are printed to stderr and the application exits with `helpExitCode(help)`
-- **Help flag** (`--help`) — The help message is printed to stderr and the application exits with `helpExitCode(help)`
+- **Invalid arguments** — Errors and usage are printed to stderr and the application exits with `helpExitCode(help)`
+- **Help flag** (`--help`) — The help message is printed to stdout and the application exits with `helpExitCode(help)`
 - **Version flag** (`--version`) — The version string is printed to stdout and the application exits with `versionExitCode`
 
 Both exit codes can be overridden to customize the CLI's behaviour
