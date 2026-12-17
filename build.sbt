@@ -78,6 +78,7 @@ lazy val publishSettings =
     ),
     pomIncludeRepository := { _ => false },
     publishMavenStyle    := true,
+    versionScheme        := Some("early-semver"),
     // Scaladoc settings
     Compile / doc / scalacOptions ++= Seq(
       "-doc-title",

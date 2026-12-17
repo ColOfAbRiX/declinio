@@ -3,7 +3,7 @@ package com.colofabrix.scala.declinio
 import cats.data.ReaderT
 import cats.effect.*
 import cats.effect.std.Console
-import cats.implicits.given
+import cats.syntax.all.*
 import cats.~>
 import com.monovore.decline.*
 

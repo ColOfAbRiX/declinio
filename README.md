@@ -249,21 +249,19 @@ DeclineReaderApp[F[_], A]                 (base trait, uses ReaderT)
 The base trait that provides Decline integration for any effect type `F[_]`. Uses `ReaderT` to pass
 the parsed configuration to the application.
 
-| Member           | Type                          | Description                                          |
-|------------------|-------------------------------|------------------------------------------------------|
-| `name`           | `String`                      | Name of the application (required)                   |
-| `header`         | `String`                      | Short description of the application (required)      |
-| `version`        | `String`                      | Version of the application (optional, default: "")   |
-| `options`        | `Opts[A]`                     | Decline command-line options (required)              |
-| `helpFlag`       | `Boolean`                     | Display help on wrong arguments (default: true)      |
-| `runWithReader`  | `ReaderT[F, A, ExitCode]`     | Main application logic using ReaderT (required)      |
-| `runEffectToIO`  | `F ~> IO`                     | Natural transformation from F to IO (required)       |
-| `helpExitCode`   | `Help => ExitCode`            | Exit code when help is printed (default: `Error` on parse errors, `Success` on `--help`) |
-| `versionExitCode`| `ExitCode`                    | Exit code when the version is printed (default: `Success`) |
-| `versionFlagName`| `String`                      | Long name of the version flag (default: `"version"`) |
-| `versionFlagShort`| `String`                     | Short name of the version flag, empty for none (default: `"v"`) |
-| `versionFlagName`| `String`                      | Long name of the version flag (default: `"version"`) |
-| `versionFlagShort`| `String`                     | Short name of the version flag, empty for none (default: `"v"`) |
+| Member            | Type                      | Description                                                                  |
+|-------------------|---------------------------|------------------------------------------------------------------------------|
+| `name`            | `String`                  | Name of the application (required)                                           |
+| `header`          | `String`                  | Short description of the application (required)                              |
+| `version`         | `String`                  | Version of the application (optional, default: "")                           |
+| `options`         | `Opts[A]`                 | Decline command-line options (required)                                      |
+| `helpFlag`        | `Boolean`                 | Display help on wrong arguments (default: true)                              |
+| `runWithReader`   | `ReaderT[F, A, ExitCode]` | Main application logic using ReaderT (required)                              |
+| `runEffectToIO`   | `F ~> IO`                 | Natural transformation from F to IO (required, protected)                    |
+| `helpExitCode`    | `Help => ExitCode`        | Exit code for help (default: `Error` on parse errors, `Success` on `--help`, protected) |
+| `versionExitCode` | `ExitCode`                | Exit code when the version is printed (default: `Success`, protected)        |
+| `versionFlagName` | `String`                  | Long name of the version flag (default: `"version"`, protected)              |
+| `versionFlagShort`| `String`                  | Short name of the version flag, empty for none (default: `"v"`, protected)   |
 
 ### DeclineApp[F, A]
 
