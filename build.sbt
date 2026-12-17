@@ -25,9 +25,9 @@ addCommandAlias(
 
 ThisBuild / publishTo := {
   val centralSnapshots = "https://central.sonatype.com/repository/maven-snapshots/"
-  if isSnapshot.value then 
+  if isSnapshot.value then
     Some("central-snapshots" at centralSnapshots)
-  else 
+  else
     localStaging.value
 }
 
@@ -41,10 +41,12 @@ lazy val root =
       organization := "com.colofabrix.scala",
       scalaVersion := scala3Version,
       libraryDependencies ++= Seq(
-        "com.monovore"  %% "decline"         % declineVersion    % Provided,
-        "org.typelevel" %% "cats-core"       % catsCoreVersion   % Provided,
-        "org.typelevel" %% "cats-effect"     % catsEffectVersion % Provided,
-        "org.typelevel" %% "cats-effect-std" % catsEffectVersion % Provided,
+        "com.monovore"  %% "decline"           % declineVersion    % Provided,
+        "org.typelevel" %% "cats-core"         % catsCoreVersion   % Provided,
+        "org.typelevel" %% "cats-effect"       % catsEffectVersion % Provided,
+        "org.typelevel" %% "cats-effect-std"   % catsEffectVersion % Provided,
+        "org.scalameta" %% "munit"             % "1.3.6"           % Test,
+        "org.typelevel" %% "munit-cats-effect" % "2.2.1"           % Test,
       ),
       semanticdbEnabled := true,
       semanticdbVersion := scalafixSemanticdb.revision,

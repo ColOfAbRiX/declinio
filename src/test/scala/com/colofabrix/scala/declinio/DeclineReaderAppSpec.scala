@@ -1,0 +1,98 @@
+package com.colofabrix.scala.declinio
+
+import cats.effect.*
+import com.monovore.decline.*
+import munit.CatsEffectSuite
+
+class DeclineReaderAppSpec extends CatsEffectSuite {
+
+  private trait TestApp extends IODeclineApp[Unit] {
+    override def name: String                         = "declinio-test"
+    override def header: String                       = "Test application"
+    override def options: Opts[Unit]                  = Opts.unit
+    override def runWithConfig(c: Unit): IO[ExitCode] = IO.pure(ExitCode.Success)
+  }
+
+  private def exitCodeOf(app: IOApp, args: String*): IO[Int] =
+    app.run(args.toList).map(_.code)
+
+  test("returns Error on parse errors by default") {
+    val app = new TestApp {}
+
+    exitCodeOf(app, "--unknown").map(code => assertEquals(code, 1))
+  }
+
+  test("returns Success on --help by default") {
+    val app = new TestApp {}
+
+    exitCodeOf(app, "--help").map(code => assertEquals(code, 0))
+  }
+
+  test("runs the application and returns its exit code on valid arguments") {
+    val app =
+      new TestApp {
+        override def runWithConfig(c: Unit): IO[ExitCode] = IO.pure(ExitCode(7))
+      }
+
+    exitCodeOf(app).map(code => assertEquals(code, 7))
+  }
+
+  test("treats --help as a parse error when helpFlag is false") {
+    val app =
+      new TestApp {
+        override def helpFlag: Boolean = false
+      }
+
+    exitCodeOf(app, "--help").map(code => assertEquals(code, 1))
+  }
+
+  test("uses helpExitCode for parse errors") {
+    val app =
+      new TestApp {
+        override protected def helpExitCode(help: Help): ExitCode =
+          if help.errors.nonEmpty then ExitCode(64) else ExitCode(0)
+      }
+
+    exitCodeOf(app, "--unknown").map(code => assertEquals(code, 64))
+  }
+
+  test("uses helpExitCode for --help") {
+    val app =
+      new TestApp {
+        override protected def helpExitCode(help: Help): ExitCode =
+          if help.errors.nonEmpty then ExitCode(64) else ExitCode(0)
+      }
+
+    exitCodeOf(app, "--help").map(code => assertEquals(code, 0))
+  }
+
+  test("supports --version and -v when version is defined") {
+    val app =
+      new TestApp {
+        override def version: String = "1.2.3"
+      }
+
+    for
+      long  <- exitCodeOf(app, "--version")
+      short <- exitCodeOf(app, "-v")
+    yield
+      assertEquals((long, short), (0, 0))
+  }
+
+  test("treats --version as a parse error when version is empty") {
+    val app = new TestApp {}
+
+    exitCodeOf(app, "--version").map(code => assertEquals(code, 1))
+  }
+
+  test("uses versionExitCode for --version") {
+    val app =
+      new TestApp {
+        override def version: String                     = "1.2.3"
+        override protected def versionExitCode: ExitCode = ExitCode(42)
+      }
+
+    exitCodeOf(app, "--version").map(code => assertEquals(code, 42))
+  }
+
+}
