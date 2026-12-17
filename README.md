@@ -260,6 +260,10 @@ the parsed configuration to the application.
 | `runEffectToIO`  | `F ~> IO`                     | Natural transformation from F to IO (required)       |
 | `helpExitCode`   | `Help => ExitCode`            | Exit code when help is printed (default: `Error` on parse errors, `Success` on `--help`) |
 | `versionExitCode`| `ExitCode`                    | Exit code when the version is printed (default: `Success`) |
+| `versionFlagName`| `String`                      | Long name of the version flag (default: `"version"`) |
+| `versionFlagShort`| `String`                     | Short name of the version flag, empty for none (default: `"v"`) |
+| `versionFlagName`| `String`                      | Long name of the version flag (default: `"version"`) |
+| `versionFlagShort`| `String`                     | Short name of the version flag, empty for none (default: `"v"`) |
 
 ### DeclineApp[F, A]
 
@@ -296,7 +300,10 @@ Declinio handles command-line parsing errors automatically:
 - **Help flag** (`--help`) — The help message is printed to stdout and the application exits with `helpExitCode(help)`
 - **Version flag** (`--version`) — The version string is printed to stdout and the application exits with `versionExitCode`
 
-Both exit codes can be overridden to customize the CLI's behaviour
+Both exit codes can be overridden to customize the CLI's behaviour.
+
+If your options already use `-v`, override `versionFlagShort` (for example with `""`) or `versionFlagName`
+to avoid the collision with the version flag.
 
 Application-level errors should be handled within your `runWithConfig` or `runWithReader` method
 using standard Cats Effect error handling (`IO.handleError`, `IO.attempt`, etc.).

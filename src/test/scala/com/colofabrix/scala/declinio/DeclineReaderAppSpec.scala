@@ -127,4 +127,24 @@ class DeclineReaderAppSpec extends CatsEffectSuite {
     exitCodeOf(app, "--version").map(code => assertEquals(code, 42))
   }
 
+  test("allows customizing the version flag names to avoid -v collisions") {
+    val app =
+      new TestApp {
+        override def version: String                      = "1.2.3"
+        override protected def versionFlagName: String    = "ver"
+        override protected def versionFlagShort: String   = ""
+        override def options: Opts[Unit]                  = Opts.flag("verbose", "Verbose", "v").orFalse.map(_ => ())
+        override def runWithConfig(c: Unit): IO[ExitCode] = IO.pure(ExitCode(7))
+      }
+
+    for
+      verbose <- exitCodeOf(app, "-v")
+      ver     <- exitCodeOf(app, "--ver")
+      version <- exitCodeOf(app, "--version")
+    yield
+      assertEquals(verbose, 7)
+      assertEquals(ver, 0)
+      assertEquals(version, 1)
+  }
+
 }
