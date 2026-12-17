@@ -102,6 +102,7 @@ object MyApp extends IODeclineApp[Config] {
 ```
 
 Run with:
+
 ```bash
 sbt "run --name World --count 3 --verbose"
 ```
@@ -249,27 +250,25 @@ DeclineReaderApp[F[_], A]                 (base trait, uses ReaderT)
 The base trait that provides Decline integration for any effect type `F[_]`. Uses `ReaderT` to pass
 the parsed configuration to the application.
 
-| Member            | Type                      | Description                                                                  |
-|-------------------|---------------------------|------------------------------------------------------------------------------|
-| `name`            | `String`                  | Name of the application (required)                                           |
-| `header`          | `String`                  | Short description of the application (required)                              |
-| `version`         | `String`                  | Version of the application (optional, default: "")                           |
-| `options`         | `Opts[A]`                 | Decline command-line options (required)                                      |
-| `helpFlag`        | `Boolean`                 | Display help on wrong arguments (default: true)                              |
-| `runWithReader`   | `ReaderT[F, A, ExitCode]` | Main application logic using ReaderT (required)                              |
-| `runEffectToIO`   | `F ~> IO`                 | Natural transformation from F to IO (required, protected)                    |
-| `helpExitCode`    | `Help => ExitCode`        | Exit code for help (default: `Error` on parse errors, `Success` on `--help`, protected) |
-| `versionExitCode` | `ExitCode`                | Exit code when the version is printed (default: `Success`, protected)        |
-| `versionFlagName` | `String`                  | Long name of the version flag (default: `"version"`, protected)              |
-| `versionFlagShort`| `String`                  | Short name of the version flag, empty for none (default: `"v"`, protected)   |
+| Member             | Type                      | Description                                                          |
+| ------------------ | ------------------------- | -------------------------------------------------------------------- |
+| `name`             | `String`                  | Name of the application (required)                                   |
+| `header`           | `String`                  | Short description of the application (required)                      |
+| `version`          | `String`                  | Version of the application (optional, default: "")                   |
+| `options`          | `Opts[A]`                 | Decline command-line options (required)                              |
+| `helpFlag`         | `Boolean`                 | Display help on wrong arguments (default: true)                      |
+| `runWithReader`    | `ReaderT[F, A, ExitCode]` | Main application logic using ReaderT (required)                      |
+| `runEffectToIO`    | `F ~> IO`                 | Natural transformation from F to IO (required, protected)            |
+| `helpExitCode`     | `Help => ExitCode`        | Exit code for help (optional, protected)                             |
+| `versionExitCode`  | `ExitCode`                | Exit code when the version is printed (optional, protected)          |
 
 ### DeclineApp[F, A]
 
 Extends `DeclineReaderApp` and provides a simpler interface using `runWithConfig` instead of `ReaderT`.
 
-| Member           | Type               | Description                               |
-|------------------|--------------------|-------------------------------------------|
-| `runWithConfig`  | `A => F[ExitCode]` | Main application logic (required)         |
+| Member          | Type               | Description                       |
+| --------------- | ------------------ | --------------------------------- |
+| `runWithConfig` | `A => F[ExitCode]` | Main application logic (required) |
 
 ### IODeclineReaderApp[A]
 
@@ -286,9 +285,9 @@ applications with the simple `runWithConfig` interface.
 A convenience trait for applications that don't need command-line arguments. Extends
 `IODeclineApp[Unit]`.
 
-| Member        | Type           | Description                        |
-|---------------|----------------|------------------------------------|
-| `runNoConfig` | `IO[ExitCode]` | Main application logic (required)  |
+| Member        | Type           | Description                       |
+| ------------- | -------------- | --------------------------------- |
+| `runNoConfig` | `IO[ExitCode]` | Main application logic (required) |
 
 ## Error Handling
 
@@ -299,9 +298,6 @@ Declinio handles command-line parsing errors automatically:
 - **Version flag** (`--version`) — The version string is printed to stdout and the application exits with `versionExitCode`
 
 Both exit codes can be overridden to customize the CLI's behaviour.
-
-If your options already use `-v`, override `versionFlagShort` (for example with `""`) or `versionFlagName`
-to avoid the collision with the version flag.
 
 Application-level errors should be handled within your `runWithConfig` or `runWithReader` method
 using standard Cats Effect error handling (`IO.handleError`, `IO.attempt`, etc.).

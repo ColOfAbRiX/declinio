@@ -62,18 +62,6 @@ transparent trait DeclineReaderApp[F[_], A] extends IOApp {
   protected def versionExitCode: ExitCode =
     ExitCode.Success
 
-  /**
-   * Long name of the version flag
-   */
-  protected def versionFlagName: String =
-    "version"
-
-  /**
-   * Short name of the version flag, or an empty string for no short flag
-   */
-  protected def versionFlagShort: String =
-    "v"
-
   private def runDeclineApp(args: List[String]): IO[ExitCode] =
     val mainOpts        = options.map { config => runEffectToIO(runWithReader.run(config)) }
     val mainVersionOpts = addVersionFlag(mainOpts)
@@ -103,7 +91,7 @@ transparent trait DeclineReaderApp[F[_], A] extends IOApp {
       .filter(_.nonEmpty)
       .map { nonNullVersion =>
         Opts
-          .flag(versionFlagName, "Print the version number and exit.", versionFlagShort, Visibility.Partial)
+          .flag("version", "Print the version number and exit.", "v", Visibility.Partial)
           .as(Console[IO].println(nonNullVersion).as(versionExitCode))
           .orElse(opts)
       }

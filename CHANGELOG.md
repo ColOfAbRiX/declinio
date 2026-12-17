@@ -17,8 +17,6 @@ to [Semantic Versioning](https://semver.org/).
 - Build upgraded to sbt 2.1.3 and Scala 3.3.9
 - Updated dependency cats-effect to 3.7.1
 - Updated dependency decline to 2.6.2
-- Replaced `sbt-scalafmt` with `sbt-dixtra` for formatting
-- Removed `sbt-explicit-dependencies` (no sbt 2 release)
 
 ## [2.0.0] - 20/06/2026
 
