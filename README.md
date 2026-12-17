@@ -63,6 +63,7 @@ Create a command-line application that parses arguments using `IODeclineApp`:
 
 ```scala
 import cats.effect.*
+import cats.syntax.all.*
 import com.colofabrix.scala.declinio.*
 import com.monovore.decline.*
 
@@ -111,6 +112,7 @@ For applications that don't need command-line arguments, use `IOUnitDeclineApp`:
 
 ```scala
 import cats.effect.*
+import cats.syntax.all.*
 import com.colofabrix.scala.declinio.*
 
 object SimpleApp extends IOUnitDeclineApp {
@@ -137,6 +139,7 @@ For applications that prefer using `ReaderT` for dependency injection patterns, 
 
 ```scala
 import cats.effect.*
+import cats.syntax.all.*
 import cats.data.ReaderT
 import com.colofabrix.scala.declinio.*
 import com.monovore.decline.*
